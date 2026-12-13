@@ -1,37 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deven Rikame · Portfolio
 
-## Getting Started
+Personal portfolio of **Deven Rikame**, a Mumbai-based full-stack developer working with Java, Spring Boot, React, and Next.js.
 
-First, run the development server:
+**Live:** [devenr.vercel.app](https://devenr.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Designed and built by **OddBandit**.
+
+## Highlights
+
+- **Interactive 3D hero.** A WebGL globe of nodes, data arcs, and orbit rings that follows the cursor and rotates with scroll.
+- **3D project showreel.** A scroll-driven flight past every project, each shown as a browser window with a real screenshot of the live site. A "Play showreel" button runs it hands-free.
+- **Light and dark themes** that follow the visitor's system setting.
+- **Motion with restraint.** Animated counters, word-by-word heading reveals, 3D card tilt, and magnetic buttons. Everything respects `prefers-reduced-motion`.
+- **Recruiter-friendly contact.** Email, Gmail compose, copy-to-clipboard, LinkedIn, phone, and a one-click resume download.
+- **Production details.** Generated social preview image, favicon and Apple touch icon, sitemap, robots file, JSON-LD `Person` schema, canonical URL, security headers, custom 404, keyboard skip link, visible focus rings, and a mobile menu.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 plus hand-written CSS with design tokens |
+| 3D | three.js and React Three Fiber |
+| Icons | lucide-react |
+| Hosting | Vercel |
+
+## Project structure
+
+```
+app/
+  page.tsx                 All page content (experience, projects, skills, education)
+  layout.tsx               Fonts, metadata, viewport theme colour
+  globals.css              Design tokens, light and dark themes, all component styles
+  opengraph-image.tsx      Generated 1200x630 social preview
+  icon.tsx, apple-icon.tsx Generated favicons
+  sitemap.ts, robots.ts    Search engine files
+  not-found.tsx            Custom 404
+  components/
+    HeroScene.tsx          3D globe (loaded client-side only)
+    Showreel.tsx           Pinned scroll section, autoplay, progress
+    ShowreelScene.tsx      3D flythrough and project panels
+    MotionEffects.tsx      Scroll reveals, counters, card tilt, magnetic buttons
+    MobileMenu.tsx         Mobile navigation
+    CopyEmailButton.tsx    Copy-to-clipboard contact button
+public/
+  Deven_Resume.pdf         Resume served by the download buttons
+  showreel/                Project screenshots used by the showreel
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Updating content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Most edits happen in `app/page.tsx`, where each section reads from a plain array (`experience`, `projects`, `skills`, `education`, `stats`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Add a project:** add an entry to `projects`. Give it a `live` URL and an `image` (an 800x500 screenshot in `public/showreel/`) and it appears in the 3D showreel automatically.
+- **Replace the resume:** overwrite `public/Deven_Resume.pdf`. Visitors download it as `Deven_Rikame_Resume.pdf`.
+- **Keep claims accurate:** every figure on the site should match the current resume.
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+Requires Node.js 20 or later.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open http://localhost:3000.
 
-## Deploy on Vercel
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# deven
+Pushing to `main` deploys to Vercel.

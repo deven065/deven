@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import CopyEmailButton from "./components/CopyEmailButton";
 import HeroSceneLoader from "./components/HeroSceneLoader";
+import MobileMenu from "./components/MobileMenu";
 import MotionEffects from "./components/MotionEffects";
 import Showreel from "./components/Showreel";
 
@@ -141,23 +142,23 @@ const projects = [
 const skills = [
   {
     label: "Languages",
-    items: ["JavaScript", "TypeScript", "Java", "HTML", "CSS"],
+    items: ["Java", "JavaScript", "TypeScript", "SQL", "HTML & CSS"],
   },
   {
-    label: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Responsive UI"],
+    label: "Java Backend",
+    items: ["Spring Boot", "Spring MVC", "Spring Data JPA", "Hibernate", "Spring Security", "REST APIs", "Maven"],
   },
   {
-    label: "Backend & APIs",
-    items: ["Node.js", "Express", "REST APIs", "Zod", "Axios"],
+    label: "Web",
+    items: ["React", "Next.js", "Node.js", "Express.js", "Tailwind CSS"],
   },
   {
-    label: "Data & Cloud",
-    items: ["Supabase", "MongoDB", "MySQL", "MariaDB", "Firebase"],
+    label: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Supabase"],
   },
   {
-    label: "Tools",
-    items: ["Git", "Docker", "Vercel", "VS Code", "IntelliJ"],
+    label: "Tools & AI",
+    items: ["Git & GitHub", "Docker", "Linux", "Postman", "IntelliJ IDEA", "Vercel", "Groq & Hugging Face APIs"],
   },
 ];
 
@@ -213,6 +214,11 @@ const personSchema = {
   "@type": "Person",
   name: "Deven Rikame",
   jobTitle: "Full Stack Developer",
+  url: "https://devenr.vercel.app",
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Dr. D. Y. Patil Vidyapeeth" },
+    { "@type": "CollegeOrUniversity", name: "Shri Bhausaheb Vartak College" },
+  ],
   email: "mailto:devenrikame55@gmail.com",
   telephone: "+91 9833703389",
   address: {
@@ -225,14 +231,15 @@ const personSchema = {
     "https://github.com/deven065",
   ],
   knowsAbout: [
+    "Java",
+    "Spring Boot",
+    "Hibernate",
+    "REST APIs",
     "React",
     "Next.js",
     "TypeScript",
-    "Node.js",
-    "Firebase",
-    "Supabase",
-    "MongoDB",
-    "MariaDB",
+    "PostgreSQL",
+    "MySQL",
   ],
 };
 
@@ -245,6 +252,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
+      <a className="skip-link" href="#top">
+        Skip to content
+      </a>
+
       <header className="site-header" data-reveal="fade">
         <nav className="nav-shell" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="Deven Rikame, home">
@@ -256,9 +267,12 @@ export default function Home() {
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
           </div>
-          <a className="nav-cta" href="#contact">
-            Let&apos;s talk <ArrowUpRight size={16} />
-          </a>
+          <div className="nav-actions">
+            <a className="nav-cta" href="#contact">
+              Let&apos;s talk <ArrowUpRight size={16} />
+            </a>
+            <MobileMenu />
+          </div>
         </nav>
       </header>
 
@@ -290,11 +304,10 @@ export default function Home() {
               Full Stack Developer <span>/</span> Software Development Engineer
             </p>
             <p className="hero-summary" data-reveal="up" data-delay="4">
-              Mumbai-based software developer with hands-on experience building
-              and delivering production websites, SaaS products,
-              and AI-powered applications. I work across frontend, backend,
-              databases, authentication, and deployment using React, Next.js,
-              TypeScript, Node.js, Firebase, Supabase, and SQL.
+              Mumbai-based developer and MCA (FinTech) student building web
+              applications, REST APIs, and backend services. I work across the
+              stack with Java, Spring Boot, React, Next.js, and SQL, and I led a
+              hackathon team into the top 30 of 3,000+ participants.
             </p>
             <div className="hero-actions" data-reveal="up" data-delay="5">
               <a className="button button-primary" href="#projects">
@@ -356,7 +369,7 @@ export default function Home() {
               </div>
               <div>
                 <span>Core stack</span>
-                <strong>React · Next.js · TypeScript</strong>
+                <strong>Java · Spring Boot · React</strong>
               </div>
               <div>
                 <span>Based in</span>
@@ -472,7 +485,7 @@ export default function Home() {
           <div className="section-heading heading-row" data-reveal="up">
             <div>
               <p className="section-number">03 / Selected projects</p>
-              <h2>Production systems and products, with measurable outcomes.</h2>
+              <h2>Live products, built end to end.</h2>
             </div>
             <p className="heading-note">
               Each project outlines the problem, what I built, and the
@@ -644,11 +657,13 @@ export default function Home() {
       <footer>
         <div className="section-shell footer-inner">
           <p>© {new Date().getFullYear()} Deven Rikame</p>
-          <p>Full Stack Developer · Mumbai, India</p>
+          <p className="footer-credit">
+            Designed &amp; built by <span>OddBandit</span>
+          </p>
           <div>
             <a href="https://www.linkedin.com/in/dev55" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://github.com/deven065" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="/Deven_Resume.pdf" target="_blank">Resume</a>
+            <a href="/Deven_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           </div>
         </div>
       </footer>
